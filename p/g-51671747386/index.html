@@ -51,6 +51,8 @@
     .flag { font-size:18px; }
     .btn-tag { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; }
     .btn-tag.direct { background:rgba(16,185,129,.14); color:#059669; }
+    .shop-btn.recommended { border:2px solid var(--accent); background:var(--accent-soft); }
+    .btn-tag.rec { background:var(--accent); color:#fff; }
     .foot { margin-top:26px; text-align:center; font-size:12px; color:var(--muted); }
     .foot a { color:var(--accent); font-weight:600; text-decoration:none; margin:0 8px; }
   </style>
@@ -74,8 +76,8 @@
     
     
     <div class="section-title">🛒 Select Your Country / Store</div>
-    <div class="btn-list">
-      <a class="shop-btn" href="https://shopee.sg/product/925453721/50821689830" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇸🇬</span><span>Shopee Singapore</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.com.my/product/927049503/50821689832" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇲🇾</span><span>Shopee Malaysia</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.ph/product/927049507/47321742532" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇵🇭</span><span>Shopee Philippines</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.co.th/product/927049513/47321742578" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇹🇭</span><span>Shopee Thailand</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.tw/product/927049518/47321742574" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇹🇼</span><span>Shopee Taiwan</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.vn/product/927049512/47321742575" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇻🇳</span><span>Shopee Vietnam</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.com.br/product/927049523/50921684935" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇧🇷</span><span>Shopee Brazil</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.com.mx/product/927049527/55771730563" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇲🇽</span><span>Shopee Mexico</span></span><span class="btn-tag direct">Direct →</span></a>
+    <div class="btn-list" id="btnList">
+      <a class="shop-btn" data-region="SG" href="https://shopee.sg/product/925453721/50821689830" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇸🇬</span><span>Shopee Singapore</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="MY" href="https://shopee.com.my/product/927049503/50821689832" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇲🇾</span><span>Shopee Malaysia</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="PH" href="https://shopee.ph/product/927049507/47321742532" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇵🇭</span><span>Shopee Philippines</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="TH" href="https://shopee.co.th/product/927049513/47321742578" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇹🇭</span><span>Shopee Thailand</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="TW" href="https://shopee.tw/product/927049518/47321742574" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇹🇼</span><span>Shopee Taiwan</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="VN" href="https://shopee.vn/product/927049512/47321742575" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇻🇳</span><span>Shopee Vietnam</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="BR" href="https://shopee.com.br/product/927049523/50921684935" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇧🇷</span><span>Shopee Brazil</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="MX" href="https://shopee.com.mx/product/927049527/55771730563" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇲🇽</span><span>Shopee Mexico</span></span><span class="btn-tag direct">Direct →</span></a>
     </div>
     <div class="foot">
       <a href="https://www.instagram.com/t_entertainment_shop/" target="_blank">Instagram</a> ·
@@ -84,5 +86,35 @@
       <a href="../../index.html">Full Catalog</a>
     </div>
   </div>
+  <script>
+    (function() {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        const tzMap = {
+          "Asia/Singapore": "SG",
+          "Asia/Kuala_Lumpur": "MY", "Asia/Kuching": "MY",
+          "Asia/Manila": "PH",
+          "Asia/Bangkok": "TH",
+          "Asia/Taipei": "TW",
+          "Asia/Ho_Chi_Minh": "VN", "Asia/Saigon": "VN",
+          "America/Sao_Paulo": "BR", "America/Fortaleza": "BR", "America/Recife": "BR", "America/Manaus": "BR", "America/Bahia": "BR",
+          "America/Mexico_City": "MX", "America/Monterrey": "MX", "America/Tijuana": "MX", "America/Cancun": "MX"
+        };
+        let target = tzMap[tz] || "";
+        if (!target && (tz.startsWith("Europe/") || tz.startsWith("Australia/") || tz.startsWith("US/") || tz.startsWith("Canada/") || /^America\/(New_York|Los_Angeles|Chicago|Denver|Phoenix|Toronto|Vancouver|Detroit|Anchorage)/.test(tz))) {
+          target = "JOOM";
+        }
+        if (!target) return;
+        const list = document.getElementById("btnList");
+        const btn = list && list.querySelector(`[data-region="${target}"]`);
+        if (btn) {
+          list.prepend(btn);
+          btn.classList.add("recommended");
+          const tag = btn.querySelector(".btn-tag");
+          if (tag) { tag.textContent = "Recommended →"; tag.classList.add("rec"); }
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
