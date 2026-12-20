@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SEVENTEEN - Japan 4th Single Album [SHOHI KIGEN] | T-Entertainment Shop</title>
+  <link rel="icon" type="image/png" href="../../assets/logo.png" />
   <meta property="og:title" content="SEVENTEEN - Japan 4th Single Album [SHOHI KIGEN]" />
   <meta property="og:description" content="100% Official K-pop Goods · Worldwide Direct Shipping from Korea (Shopee &amp; Joom)" />
   <meta property="og:image" content="https://s-cf-tw.shopeesz.com/file/sg-11134207-7reo9-m2gqnteekm48d8" />
@@ -47,10 +48,14 @@
     .shop-btn { display:flex; justify-content:space-between; align-items:center; text-decoration:none; color:var(--text); background:var(--card); border:1px solid var(--border); padding:13px 15px; border-radius:14px; font-size:14.5px; font-weight:700; box-shadow:var(--shadow); transition:transform .12s, border-color .12s; }
     .shop-btn:hover { transform:translateY(-1px); border-color:var(--accent); background:var(--card-hover); }
     .shop-btn.joom { border-color:var(--accent); background:var(--accent-soft); }
+    .shop-btn.shopify { border-color:#059669; background:rgba(16,185,129,0.08); }
     .btn-left { display:flex; align-items:center; gap:10px; }
     .flag { font-size:18px; }
     .btn-tag { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; }
     .btn-tag.direct { background:rgba(16,185,129,.14); color:#059669; }
+    .btn-tag.home { background:rgba(0,71,171,.12); color:var(--accent); }
+    .shop-btn.recommended { border:2px solid var(--accent); background:var(--accent-soft); }
+    .btn-tag.rec { background:var(--accent); color:#fff; }
     .foot { margin-top:26px; text-align:center; font-size:12px; color:var(--muted); }
     .foot a { color:var(--accent); font-weight:600; text-decoration:none; margin:0 8px; }
   </style>
@@ -74,14 +79,49 @@
     
     
     <div class="section-title">🛒 Select Your Country / Store</div>
-    <div class="btn-list">
-      <a class="shop-btn" href="https://shopee.sg/product/925453721/25638228704" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇸🇬</span><span>Shopee Singapore</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.com.my/product/927049503/28967279935" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇲🇾</span><span>Shopee Malaysia</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.ph/product/927049507/29067279860" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇵🇭</span><span>Shopee Philippines</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.co.th/product/927049513/28967279982" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇹🇭</span><span>Shopee Thailand</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.tw/product/927049518/25538228740" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇹🇼</span><span>Shopee Taiwan</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.vn/product/927049512/28967295022" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇻🇳</span><span>Shopee Vietnam</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.com.br/product/927049523/29067279955" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇧🇷</span><span>Shopee Brazil</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" href="https://shopee.com.mx/product/927049527/25838228705" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇲🇽</span><span>Shopee Mexico</span></span><span class="btn-tag direct">Direct →</span></a>
+    <div class="btn-list" id="btnList">
+      <a class="shop-btn" data-region="SG" href="https://shopee.sg/product/925453721/25638228704" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇸🇬</span><span>Shopee Singapore</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="MY" href="https://shopee.com.my/product/927049503/28967279935" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇲🇾</span><span>Shopee Malaysia</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="PH" href="https://shopee.ph/product/927049507/29067279860" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇵🇭</span><span>Shopee Philippines</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="TH" href="https://shopee.co.th/product/927049513/28967279982" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇹🇭</span><span>Shopee Thailand</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="TW" href="https://shopee.tw/product/927049518/25538228740" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇹🇼</span><span>Shopee Taiwan</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="VN" href="https://shopee.vn/product/927049512/28967295022" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇻🇳</span><span>Shopee Vietnam</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="BR" href="https://shopee.com.br/product/927049523/29067279955" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇧🇷</span><span>Shopee Brazil</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn" data-region="MX" href="https://shopee.com.mx/product/927049527/25838228705" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🇲🇽</span><span>Shopee Mexico</span></span><span class="btn-tag direct">Direct →</span></a><a class="shop-btn shopify" data-region="SHOPIFY_HOME" href="https://t-entertainment.shop" target="_blank" rel="noopener"><span class="btn-left"><span class="flag">🛍️</span><span>Official Store (US &amp; Worldwide)</span></span><span class="btn-tag home">Store Home →</span></a>
     </div>
     <div class="foot">
       <a href="https://www.instagram.com/t_entertainment_shop/" target="_blank">Instagram</a> ·
       <a href="https://x.com/t_enter_korea" target="_blank">X (Twitter)</a> ·
+      <a href="https://www.facebook.com/61598007290400" target="_blank">Facebook</a> ·
       <a href="../../index.html">Full Catalog</a>
     </div>
   </div>
+  <script>
+    (function() {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        const tzMap = {
+          "Asia/Singapore": "SG",
+          "Asia/Kuala_Lumpur": "MY", "Asia/Kuching": "MY",
+          "Asia/Manila": "PH",
+          "Asia/Bangkok": "TH",
+          "Asia/Taipei": "TW",
+          "Asia/Ho_Chi_Minh": "VN", "Asia/Saigon": "VN",
+          "America/Sao_Paulo": "BR", "America/Fortaleza": "BR", "America/Recife": "BR", "America/Manaus": "BR", "America/Bahia": "BR",
+          "America/Mexico_City": "MX", "America/Monterrey": "MX", "America/Tijuana": "MX", "America/Cancun": "MX"
+        };
+        let target = tzMap[tz] || "";
+        if (!target && (tz.startsWith("US/") || tz.startsWith("Canada/") || tz.startsWith("Australia/") || /^America\/(New_York|Los_Angeles|Chicago|Denver|Phoenix|Toronto|Vancouver|Detroit|Anchorage)/.test(tz))) {
+          target = "SHOPIFY";
+        } else if (!target && tz.startsWith("Europe/")) {
+          target = "JOOM";
+        }
+        if (!target) return;
+        const list = document.getElementById("btnList");
+        let btn = list && list.querySelector(`[data-region="${target}"]`);
+        if (!btn && target === "SHOPIFY") btn = list && (list.querySelector('[data-region="JOOM"]') || list.querySelector('[data-region="SHOPIFY_HOME"]'));
+        if (!btn && target === "JOOM") btn = list && (list.querySelector('[data-region="SHOPIFY"]') || list.querySelector('[data-region="SHOPIFY_HOME"]'));
+        if (btn) {
+          list.prepend(btn);
+          btn.classList.add("recommended");
+          const tag = btn.querySelector(".btn-tag");
+          if (tag) { tag.textContent = "Recommended →"; tag.classList.add("rec"); }
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
