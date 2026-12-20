@@ -48,6 +48,7 @@
     .shop-btn { display:flex; justify-content:space-between; align-items:center; text-decoration:none; color:var(--text); background:var(--card); border:1px solid var(--border); padding:13px 15px; border-radius:14px; font-size:14.5px; font-weight:700; box-shadow:var(--shadow); transition:transform .12s, border-color .12s; }
     .shop-btn:hover { transform:translateY(-1px); border-color:var(--accent); background:var(--card-hover); }
     .shop-btn.joom { border-color:var(--accent); background:var(--accent-soft); }
+    .shop-btn.shopify { border-color:#059669; background:rgba(16,185,129,0.08); }
     .btn-left { display:flex; align-items:center; gap:10px; }
     .flag { font-size:18px; }
     .btn-tag { font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; }
@@ -102,12 +103,16 @@
           "America/Mexico_City": "MX", "America/Monterrey": "MX", "America/Tijuana": "MX", "America/Cancun": "MX"
         };
         let target = tzMap[tz] || "";
-        if (!target && (tz.startsWith("Europe/") || tz.startsWith("Australia/") || tz.startsWith("US/") || tz.startsWith("Canada/") || /^America\/(New_York|Los_Angeles|Chicago|Denver|Phoenix|Toronto|Vancouver|Detroit|Anchorage)/.test(tz))) {
+        if (!target && (tz.startsWith("US/") || tz.startsWith("Canada/") || tz.startsWith("Australia/") || /^America\/(New_York|Los_Angeles|Chicago|Denver|Phoenix|Toronto|Vancouver|Detroit|Anchorage)/.test(tz))) {
+          target = "SHOPIFY";
+        } else if (!target && tz.startsWith("Europe/")) {
           target = "JOOM";
         }
         if (!target) return;
         const list = document.getElementById("btnList");
-        const btn = list && list.querySelector(`[data-region="${target}"]`);
+        let btn = list && list.querySelector(`[data-region="${target}"]`);
+        if (!btn && target === "SHOPIFY") btn = list && list.querySelector('[data-region="JOOM"]');
+        if (!btn && target === "JOOM") btn = list && list.querySelector('[data-region="SHOPIFY"]');
         if (btn) {
           list.prepend(btn);
           btn.classList.add("recommended");
