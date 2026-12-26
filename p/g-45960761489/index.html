@@ -120,6 +120,25 @@
           const tag = btn.querySelector(".btn-tag");
           if (tag) { tag.textContent = "Recommended →"; tag.classList.add("rec"); }
         }
+        // 유입 채널(UTM 또는 Referrer)을 Shopify 직행 링크로 패스스루해 자사몰 전환 추적 (2026-12-27)
+        const sfBtn = list && list.querySelector('[data-region="SHOPIFY"]');
+        if (sfBtn) {
+          const q = new URLSearchParams(location.search);
+          let src = q.get("utm_source") || "";
+          let med = q.get("utm_medium") || "shophub";
+          if (!src && document.referrer) {
+            const ref = document.referrer.toLowerCase();
+            if (ref.includes("t.co") || ref.includes("x.com") || ref.includes("twitter.com")) src = "x";
+            else if (ref.includes("facebook.com")) src = "fb";
+            else if (ref.includes("instagram.com")) src = "ig";
+          }
+          if (src) {
+            const u = new URL(sfBtn.href);
+            u.searchParams.set("utm_source", src);
+            u.searchParams.set("utm_medium", med);
+            sfBtn.href = u.toString();
+          }
+        }
       } catch (e) {}
     })();
   </script>
